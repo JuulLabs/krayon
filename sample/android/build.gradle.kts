@@ -14,7 +14,7 @@ android {
 
     defaultConfig {
         applicationId = "com.juul.krayon.sample"
-        minSdk = libs.versions.android.min.get().toInt()
+        minSdk = libs.versions.android.sample.min.get().toInt()
         targetSdk = libs.versions.android.target.get().toInt()
         versionCode = 1
         versionName = "sample"
