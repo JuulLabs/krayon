@@ -27,18 +27,18 @@ public fun ticks(start: Double, stop: Double, count: Int): List<Double> {
 
     val ticks = if (step > 0) {
         var r0 = (min / step).roundToInt()
-        if (r0 * step < start) r0 += 1
+        if (r0 * step < min) r0 += 1
         var r1 = (max / step).roundToInt()
-        if (r1 * step > stop) r1 -= 1
+        if (r1 * step > max) r1 -= 1
 
         val capacity = r1 - r0 + 1
         (0 until capacity).map { i -> (r0 + i) * step }
     } else {
         val negativeInverseStep = -step
         var r0 = (min * negativeInverseStep).roundToInt()
-        if (r0 / negativeInverseStep < start) r0 += 1
+        if (r0 / negativeInverseStep < min) r0 += 1
         var r1 = (max * negativeInverseStep).roundToInt()
-        if (r1 / negativeInverseStep > stop) r1 -= 1
+        if (r1 / negativeInverseStep > max) r1 -= 1
 
         val capacity = r1 - r0 + 1
         (0 until capacity).map { i -> (r0 + i) / negativeInverseStep }
