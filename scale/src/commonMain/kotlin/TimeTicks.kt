@@ -46,7 +46,7 @@ private val niceIntervals = listOf(
     NiceInterval(HourInterval, 6, 6.hours),
     NiceInterval(HourInterval, 12, 12.hours),
     NiceInterval(DayInterval, 1, 1.days),
-    NiceInterval(HourInterval, 2, 2.days),
+    NiceInterval(DayInterval, 2, 2.days),
     // TODO: Figure out how to make this match the user's system.
     //       This behavior matches d3, though, so it can't be too bad.
     NiceInterval(WeekInterval.sunday, 1, 7.days),
@@ -74,6 +74,11 @@ public fun tickInterval(start: LocalDateTime, stop: LocalDateTime, count: Int): 
     } else {
         val (interval, step) = niceIntervals.minByOrNull { (_, _, duration) -> (duration - targetDuration).absoluteValue }
             ?: error("minByOrNull returned null for non-empty list.")
-        interval.every(step)
+        if (interval === DayInterval && step > 1) {
+            // Count January 1, 1970 as day one without restarting the sequence each month.
+            DayInterval.filter { (it.date.toEpochDays() + 1).mod(step) == 0 }
+        } else {
+            interval.every(step)
+        }
     }
 }
