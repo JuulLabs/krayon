@@ -74,6 +74,11 @@ public fun tickInterval(start: LocalDateTime, stop: LocalDateTime, count: Int): 
     } else {
         val (interval, step) = niceIntervals.minByOrNull { (_, _, duration) -> (duration - targetDuration).absoluteValue }
             ?: error("minByOrNull returned null for non-empty list.")
-        interval.every(step)
+        if (interval === DayInterval && step > 1) {
+            // Count January 1, 1970 as day one without restarting the sequence each month.
+            DayInterval.filter { (it.date.toEpochDays() + 1).mod(step) == 0 }
+        } else {
+            interval.every(step)
+        }
     }
 }

@@ -29,4 +29,22 @@ class TicksTest {
 
         assertEquals(listOf(midnight(2), midnight(4), midnight(6)), ticks(midnight(2), midnight(6), 2))
     }
+
+    @Test
+    fun timeTicks_keepTwoDaySpacingAcrossMonthBoundaries() {
+        val january = listOf(
+            LocalDateTime(2026, 1, 30, 0, 0),
+            LocalDateTime(2026, 2, 1, 0, 0),
+            LocalDateTime(2026, 2, 3, 0, 0),
+        )
+        val leapYear = listOf(
+            LocalDateTime(2024, 2, 28, 0, 0),
+            LocalDateTime(2024, 3, 1, 0, 0),
+            LocalDateTime(2024, 3, 3, 0, 0),
+        )
+        for (dates in listOf(january, leapYear)) {
+            assertEquals(dates, ticks(dates.first(), dates.last(), 2))
+            assertEquals(dates.reversed(), ticks(dates.last(), dates.first(), 2))
+        }
+    }
 }
