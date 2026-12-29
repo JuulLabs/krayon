@@ -1,5 +1,6 @@
 package com.juul.krayon.scale
 
+import kotlinx.datetime.LocalDateTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -20,5 +21,12 @@ class TicksTest {
     @Test
     fun ticks_supportIncrementsLargerThanInt() {
         assertEquals(listOf(0.0, 5e9, 1e10), ticks(0.0, 1e10, 2))
+    }
+
+    @Test
+    fun timeTicks_spaceTwoDayIntervalsByDays() {
+        fun midnight(day: Int) = LocalDateTime(2026, 1, day, 0, 0)
+
+        assertEquals(listOf(midnight(2), midnight(4), midnight(6)), ticks(midnight(2), midnight(6), 2))
     }
 }
